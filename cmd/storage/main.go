@@ -73,7 +73,7 @@ func enableBadgerStorageModule(appCtx context.Context, router *httprouter.Router
 		log.Fatal().Msgf("err init raft: %v", err)
 	}
 
-	raftCtx := runneretcd.WithRaftContext(appCtx, raftInst)
+	raftCtx := runneretcd.WithRaftWrapper(appCtx, raftInst)
 
 	userProfileRepo, err := badgerStorageApp.GetKVTable(raftCtx, "user_profile")
 	if err != nil {
@@ -119,11 +119,11 @@ func enableChDBStorageModule(appCtx context.Context, router *httprouter.Router) 
 		log.Fatal().Msgf("err init raft: %v", err)
 	}
 
-	productRepo, ok := app.GetRepository(raftInst, "product")
+	productRepo, ok := app.GetRepository("product")
 	if !ok {
 		log.Fatal().Msgf("err get repository: %v", err)
 	}
-	productReviewRepo, ok := app.GetRepository(raftInst, "product_review")
+	productReviewRepo, ok := app.GetRepository("product_review")
 	if !ok {
 		log.Fatal().Msgf("err get repository: %v", err)
 	}
